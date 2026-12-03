@@ -1,7 +1,10 @@
 package gg.honeyland.centershulkers;
 
+import org.bukkit.DyeColor;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Shulker;
 import org.bukkit.event.EventHandler;
@@ -23,6 +26,15 @@ public class ShulkerListener implements Listener {
         this.manager = manager;
     }
 
+    private BlockData getShulkerParticleData(Shulker shulker) {
+        DyeColor color = shulker.getColor();
+        if (color == null) {
+            return Material.SHULKER_BOX.createBlockData();
+        }
+        Material boxMaterial = Material.matchMaterial(color.name() + "_SHULKER_BOX");
+        return (boxMaterial != null ? boxMaterial : Material.SHULKER_BOX).createBlockData();
+    }
+
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onShulkerHit(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Shulker shulker)) {
@@ -41,7 +53,15 @@ public class ShulkerListener implements Listener {
 
         currentDur -= 1;
 
-        shulker.getWorld().spawnParticle(Particle.BLOCK, shulker.getLocation().add(0, 0.5, 0), 8, 0.25, 0.25, 0.25, shulker.getBlockData());
+        shulker.getWorld().spawnParticle(
+                Particle.BLOCK,
+                shulker.getLocation().add(0, 0.5, 0),
+                8,
+                0.25,
+                0.25,
+                0.25,
+                getShulkerParticleData(shulker)
+        );
         shulker.getWorld().playSound(shulker.getLocation(), Sound.BLOCK_SHULKER_BOX_CLOSE, 0.8f, 1.2f);
 
         if (currentDur <= 0) {
@@ -54,7 +74,7 @@ public class ShulkerListener implements Listener {
 
             if (attacker != null) {
                 String prefix = plugin.getConfig().getString("messages.prefix", "");
-                String msg = plugin.getConfig().getString("messages.break-message", "&aØàëêåð ðàçðóøåí!");
+                String msg = plugin.getConfig().getString("messages.break-message", "&aÐ¨Ð°Ð»ÐºÐµÑ€ Ñ€Ð°Ð·Ñ€ÑƒÑˆÐµÐ½!");
                 attacker.sendMessage(ColorUtil.toComponent(prefix + msg));
             }
         } else {
@@ -64,7 +84,7 @@ public class ShulkerListener implements Listener {
             if (attacker != null) {
                 String actionRaw = plugin.getConfig().getString(
                         "messages.hit-actionbar",
-                        "&#FF7000Øàëêåð &7| &fÏðî÷íîñòü: &#FFD000%durability%&7/&#FF7000%max%"
+                        "&#FF7000Ð¨Ð°Ð»ÐºÐµÑ€ &7| &fÐŸÑ€Ð¾Ñ‡Ð½Ð¾ÑÑ‚ÑŒ: &#FFD000%durability%&7/&#FF7000%max%"
                 );
                 String formatted = actionRaw
                         .replace("%durability%", String.valueOf(currentDur))
