@@ -28,7 +28,7 @@ public class CenterShulkersCommand implements CommandExecutor, TabCompleter {
         String prefix = plugin.getConfig().getString("messages.prefix", "");
 
         if (!sender.hasPermission("centershulkers.admin")) {
-            String noPerm = plugin.getConfig().getString("messages.no-permission", "&cНет прав.");
+            String noPerm = plugin.getConfig().getString("messages.no-permission", "&cРќРµС‚ РїСЂР°РІ.");
             sender.sendMessage(ColorUtil.toComponent(prefix + noPerm));
             return true;
         }
@@ -37,7 +37,7 @@ public class CenterShulkersCommand implements CommandExecutor, TabCompleter {
             if (sender instanceof Player player) {
                 guiManager.openMainMenu(player);
             } else {
-                sender.sendMessage(ColorUtil.toComponent(prefix + "&cGUI доступно только игроку."));
+                sender.sendMessage(ColorUtil.toComponent(prefix + "&cGUI РґРѕСЃС‚СѓРїРЅРѕ С‚РѕР»СЊРєРѕ РёРіСЂРѕРєСѓ."));
             }
             return true;
         }
@@ -48,36 +48,36 @@ public class CenterShulkersCommand implements CommandExecutor, TabCompleter {
                 plugin.reloadConfig();
                 plugin.clampShulkerLimitsInConfig();
                 plugin.restartSpawnTask();
-                String msg = plugin.getConfig().getString("messages.reloaded", "&aПерезагружено.");
+                String msg = plugin.getConfig().getString("messages.reloaded", "&aРџРµСЂРµР·Р°РіСЂСѓР¶РµРЅРѕ.");
                 sender.sendMessage(ColorUtil.toComponent(prefix + msg));
             }
             case "spawn" -> {
                 int count = manager.spawnBatchIfNeeded();
-                String msg = plugin.getConfig().getString("messages.spawned", "&aЗаспавнено: %count%")
+                String msg = plugin.getConfig().getString("messages.spawned", "&aР—Р°СЃРїР°РІРЅРµРЅРѕ: %count%")
                         .replace("%count%", String.valueOf(count));
                 sender.sendMessage(ColorUtil.toComponent(prefix + msg));
             }
             case "clear" -> {
                 int count = manager.clearAllShulkers();
-                String msg = plugin.getConfig().getString("messages.cleared", "&cУдалено: %count%")
+                String msg = plugin.getConfig().getString("messages.cleared", "&cРЈРґР°Р»РµРЅРѕ: %count%")
                         .replace("%count%", String.valueOf(count));
                 sender.sendMessage(ColorUtil.toComponent(prefix + msg));
             }
             case "sety" -> {
                 if (args.length < 2) {
-                    sender.sendMessage(ColorUtil.toComponent(prefix + "&cУкажите координату Y: &f/" + label + " sety <число>"));
+                    sender.sendMessage(ColorUtil.toComponent(prefix + "&cРЈРєР°Р¶РёС‚Рµ РєРѕРѕСЂРґРёРЅР°С‚Сѓ Y: &f/" + label + " sety <С‡РёСЃР»Рѕ>"));
                     return true;
                 }
                 try {
                     int y = Integer.parseInt(args[1]);
                     plugin.getConfig().set("settings.center-y", y);
                     plugin.saveConfig();
-                    sender.sendMessage(ColorUtil.toComponent(prefix + "&aНовая высота центра (0, " + y + ", 0) сохранена."));
+                    sender.sendMessage(ColorUtil.toComponent(prefix + "&aРќРѕРІР°СЏ РІС‹СЃРѕС‚Р° С†РµРЅС‚СЂР° (0, " + y + ", 0) СЃРѕС…СЂР°РЅРµРЅР°."));
                 } catch (NumberFormatException ex) {
-                    sender.sendMessage(ColorUtil.toComponent(prefix + "&cНекорректное число Y."));
+                    sender.sendMessage(ColorUtil.toComponent(prefix + "&cРќРµРєРѕСЂСЂРµРєС‚РЅРѕРµ С‡РёСЃР»Рѕ Y."));
                 }
             }
-            default -> sender.sendMessage(ColorUtil.toComponent(prefix + "&eИспользование: &f/" + label + " <gui|reload|spawn|clear|sety>"));
+            default -> sender.sendMessage(ColorUtil.toComponent(prefix + "&eРСЃРїРѕР»СЊР·РѕРІР°РЅРёРµ: &f/" + label + " <gui|reload|spawn|clear|sety>"));
         }
         return true;
     }
