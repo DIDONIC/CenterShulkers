@@ -21,8 +21,8 @@ import java.util.UUID;
 
 public class ShulkersGuiManager implements Listener {
 
-    private static final String MAIN_TITLE = "§6§lCenterShulkers §8| §0Настройки";
-    private static final String DROPS_TITLE = "§6§lCenterShulkers §8| §0Дроп";
+    private static final String MAIN_TITLE = "В§6В§lCenterShulkers В§8| В§0РќР°СЃС‚СЂРѕР№РєРё";
+    private static final String DROPS_TITLE = "В§6В§lCenterShulkers В§8| В§0Р”СЂРѕРї";
 
     private final CenterShulkersPlugin plugin;
     private final ShulkerManager manager;
@@ -46,60 +46,60 @@ public class ShulkersGuiManager implements Listener {
         boolean toInv = plugin.getConfig().getBoolean("settings.drop-to-inventory", false);
 
         inv.setItem(10, createButton(Material.SHULKER_BOX,
-                "&#FF7000Количество шалкеров: &#FFD000" + minS + "-" + maxS,
+                "&#FF7000РљРѕР»РёС‡РµСЃС‚РІРѕ С€Р°Р»РєРµСЂРѕРІ: &#FFD000" + minS + "-" + maxS,
                 List.of(
-                        "&7Диапазон разрешён: &f5..20",
-                        "&eЛКМ: &fмин -1 | &eПКМ: &fмин +1",
-                        "&eShift+ЛКМ: &fмакс -1 | &eShift+ПКМ: &fмакс +1"
+                        "&7Р”РёР°РїР°Р·РѕРЅ СЂР°Р·СЂРµС€С‘РЅ: &f5..20",
+                        "&eР›РљРњ: &fРјРёРЅ -1 | &eРџРљРњ: &fРјРёРЅ +1",
+                        "&eShift+Р›РљРњ: &fРјР°РєСЃ -1 | &eShift+РџРљРњ: &fРјР°РєСЃ +1"
                 )));
 
         inv.setItem(11, createButton(Material.CLOCK,
-                "&#FF7000Интервал спавна: &#FFD000" + interval + " сек.",
+                "&#FF7000РРЅС‚РµСЂРІР°Р» СЃРїР°РІРЅР°: &#FFD000" + interval + " СЃРµРє.",
                 List.of(
-                        "&7Как часто проверяется доспавн в (0, Y, 0)",
-                        "&eЛКМ: &f-5 сек | &eПКМ: &f+5 сек"
+                        "&7РљР°Рє С‡Р°СЃС‚Рѕ РїСЂРѕРІРµСЂСЏРµС‚СЃСЏ РґРѕСЃРїР°РІРЅ РІ (0, Y, 0)",
+                        "&eР›РљРњ: &f-5 СЃРµРє | &eРџРљРњ: &f+5 СЃРµРє"
                 )));
 
         inv.setItem(12, createButton(Material.LADDER,
-                "&#FF7000Высота центра Y: &#FFD000" + centerY,
+                "&#FF7000Р’С‹СЃРѕС‚Р° С†РµРЅС‚СЂР° Y: &#FFD000" + centerY,
                 List.of(
-                        "&7Координата X=0, Z=0, Y=" + centerY,
-                        "&eЛКМ: &f-1 | &eПКМ: &f+1",
-                        "&eShift+ЛКМ: &f-5 | &eShift+ПКМ: &f+5"
+                        "&7РљРѕРѕСЂРґРёРЅР°С‚Р° X=0, Z=0, Y=" + centerY,
+                        "&eР›РљРњ: &f-1 | &eРџРљРњ: &f+1",
+                        "&eShift+Р›РљРњ: &f-5 | &eShift+РџРљРњ: &f+5"
                 )));
 
         inv.setItem(13, createButton(Material.COMPASS,
-                "&#FF7000Радиус спавна: &#FFD000" + radius,
+                "&#FF7000Р Р°РґРёСѓСЃ СЃРїР°РІРЅР°: &#FFD000" + radius,
                 List.of(
-                        "&7Область вокруг (0, Y, 0)",
-                        "&eЛКМ: &f-1 | &eПКМ: &f+1"
+                        "&7РћР±Р»Р°СЃС‚СЊ РІРѕРєСЂСѓРі (0, Y, 0)",
+                        "&eР›РљРњ: &f-1 | &eРџРљРњ: &f+1"
                 )));
 
         inv.setItem(14, createButton(Material.ANVIL,
-                "&#FF7000Прочность: &#FFD000" + minDur + "-" + maxDur + " ударов",
+                "&#FF7000РџСЂРѕС‡РЅРѕСЃС‚СЊ: &#FFD000" + minDur + "-" + maxDur + " СѓРґР°СЂРѕРІ",
                 List.of(
-                        "&eЛКМ: &fмин -10 | &eПКМ: &fмин +10",
-                        "&eShift+ЛКМ: &fмакс -10 | &eShift+ПКМ: &fмакс +10"
+                        "&eР›РљРњ: &fРјРёРЅ -10 | &eРџРљРњ: &fРјРёРЅ +10",
+                        "&eShift+Р›РљРњ: &fРјР°РєСЃ -10 | &eShift+РџРљРњ: &fРјР°РєСЃ +10"
                 )));
 
         inv.setItem(15, createButton(Material.CHEST,
-                "&#FF7000Настройка дропа и предметов",
+                "&#FF7000РќР°СЃС‚СЂРѕР№РєР° РґСЂРѕРїР° Рё РїСЂРµРґРјРµС‚РѕРІ",
                 List.of(
-                        "&7Открыть меню редактирования ресурсов,",
-                        "&7шансов, количества и добавления предметов"
+                        "&7РћС‚РєСЂС‹С‚СЊ РјРµРЅСЋ СЂРµРґР°РєС‚РёСЂРѕРІР°РЅРёСЏ СЂРµСЃСѓСЂСЃРѕРІ,",
+                        "&7С€Р°РЅСЃРѕРІ, РєРѕР»РёС‡РµСЃС‚РІР° Рё РґРѕР±Р°РІР»РµРЅРёСЏ РїСЂРµРґРјРµС‚РѕРІ"
                 )));
 
         inv.setItem(16, createButton(toInv ? Material.ENDER_CHEST : Material.HOPPER,
-                "&#FF7000Выдача дропа: " + (toInv ? "&aВ инвентарь" : "&eНа землю"),
-                List.of("&eКликните для переключения")));
+                "&#FF7000Р’С‹РґР°С‡Р° РґСЂРѕРїР°: " + (toInv ? "&aР’ РёРЅРІРµРЅС‚Р°СЂСЊ" : "&eРќР° Р·РµРјР»СЋ"),
+                List.of("&eРљР»РёРєРЅРёС‚Рµ РґР»СЏ РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ")));
 
         inv.setItem(22, createButton(Material.EMERALD_BLOCK,
-                "&aЗаспавнить сейчас",
-                List.of("&7Доспавнить до случайного лимита (5-20)")));
+                "&aР—Р°СЃРїР°РІРЅРёС‚СЊ СЃРµР№С‡Р°СЃ",
+                List.of("&7Р”РѕСЃРїР°РІРЅРёС‚СЊ РґРѕ СЃР»СѓС‡Р°Р№РЅРѕРіРѕ Р»РёРјРёС‚Р° (5-20)")));
 
         inv.setItem(24, createButton(Material.REDSTONE_BLOCK,
-                "&cУдалить всех шалкеров",
-                List.of("&7Очистить активных шалкеров центра")));
+                "&cРЈРґР°Р»РёС‚СЊ РІСЃРµС… С€Р°Р»РєРµСЂРѕРІ",
+                List.of("&7РћС‡РёСЃС‚РёС‚СЊ Р°РєС‚РёРІРЅС‹С… С€Р°Р»РєРµСЂРѕРІ С†РµРЅС‚СЂР°")));
 
         player.openInventory(inv);
     }
@@ -133,13 +133,13 @@ public class ShulkersGuiManager implements Listener {
                 if (meta != null) {
                     String baseName = itemSec.getString("name", "");
                     String title = (baseName.isEmpty() ? "&f" + mat.name() : baseName)
-                            + (enabled ? " &a[ВКЛ]" : " &c[ВЫКЛ]");
+                            + (enabled ? " &a[Р’РљР›]" : " &c[Р’Р«РљР›]");
                     meta.displayName(ColorUtil.toComponent(title));
                     List<Component> lore = new ArrayList<>();
-                    lore.add(ColorUtil.toComponent("&7Шанс: &#FFD000" + chance + "%"));
-                    lore.add(ColorUtil.toComponent("&7Кол-во: &#FFD000" + minAmt + "-" + maxAmt));
-                    lore.add(ColorUtil.toComponent("&eЛКМ: &fвкл/выкл | &eПКМ: &fшанс +5%/-5%"));
-                    lore.add(ColorUtil.toComponent("&eShift+ЛКМ: &fкол-во +1 | &cQ: &fудалить"));
+                    lore.add(ColorUtil.toComponent("&7РЁР°РЅСЃ: &#FFD000" + chance + "%"));
+                    lore.add(ColorUtil.toComponent("&7РљРѕР»-РІРѕ: &#FFD000" + minAmt + "-" + maxAmt));
+                    lore.add(ColorUtil.toComponent("&eР›РљРњ: &fРІРєР»/РІС‹РєР» | &eРџРљРњ: &fС€Р°РЅСЃ +5%/-5%"));
+                    lore.add(ColorUtil.toComponent("&eShift+Р›РљРњ: &fРєРѕР»-РІРѕ +1 | &cQ: &fСѓРґР°Р»РёС‚СЊ"));
                     meta.lore(lore);
                     stack.setItemMeta(meta);
                 }
@@ -153,11 +153,11 @@ public class ShulkersGuiManager implements Listener {
         slotToDropKey.put(player.getUniqueId(), map);
 
         inv.setItem(48, createButton(Material.LIME_DYE,
-                "&aДобавить предмет из курсора/руки",
-                List.of("&7Положите предмет на слот или держите в руке", "&7и нажмите сюда, чтобы добавить в дроп")));
+                "&aР”РѕР±Р°РІРёС‚СЊ РїСЂРµРґРјРµС‚ РёР· РєСѓСЂСЃРѕСЂР°/СЂСѓРєРё",
+                List.of("&7РџРѕР»РѕР¶РёС‚Рµ РїСЂРµРґРјРµС‚ РЅР° СЃР»РѕС‚ РёР»Рё РґРµСЂР¶РёС‚Рµ РІ СЂСѓРєРµ", "&7Рё РЅР°Р¶РјРёС‚Рµ СЃСЋРґР°, С‡С‚РѕР±С‹ РґРѕР±Р°РІРёС‚СЊ РІ РґСЂРѕРї")));
 
         inv.setItem(49, createButton(Material.ARROW,
-                "&eНазад в главное меню",
+                "&eРќР°Р·Р°Рґ РІ РіР»Р°РІРЅРѕРµ РјРµРЅСЋ",
                 List.of()));
 
         player.openInventory(inv);
@@ -248,12 +248,12 @@ public class ShulkersGuiManager implements Listener {
             }
             case 22 -> {
                 int spawned = manager.spawnBatchIfNeeded();
-                player.sendMessage(ColorUtil.toComponent("&aЗаспавнено шалкеров: &e" + spawned));
+                player.sendMessage(ColorUtil.toComponent("&aР—Р°СЃРїР°РІРЅРµРЅРѕ С€Р°Р»РєРµСЂРѕРІ: &e" + spawned));
                 openMainMenu(player);
             }
             case 24 -> {
                 int cleared = manager.clearAllShulkers();
-                player.sendMessage(ColorUtil.toComponent("&cУдалено шалкеров: &e" + cleared));
+                player.sendMessage(ColorUtil.toComponent("&cРЈРґР°Р»РµРЅРѕ С€Р°Р»РєРµСЂРѕРІ: &e" + cleared));
                 openMainMenu(player);
             }
             default -> {
@@ -269,7 +269,7 @@ public class ShulkersGuiManager implements Listener {
         if (slot == 48) {
             ItemStack hand = player.getInventory().getItemInMainHand();
             if (hand.getType() == Material.AIR) {
-                player.sendMessage(ColorUtil.toComponent("&cВозьмите предмет в основную руку перед нажатием."));
+                player.sendMessage(ColorUtil.toComponent("&cР’РѕР·СЊРјРёС‚Рµ РїСЂРµРґРјРµС‚ РІ РѕСЃРЅРѕРІРЅСѓСЋ СЂСѓРєСѓ РїРµСЂРµРґ РЅР°Р¶Р°С‚РёРµРј."));
                 return;
             }
             String key = hand.getType().name().toLowerCase() + "_" + System.currentTimeMillis() % 10000;
@@ -282,7 +282,7 @@ public class ShulkersGuiManager implements Listener {
             sec.set("name", "");
             sec.set("lore", List.of());
             plugin.saveConfig();
-            player.sendMessage(ColorUtil.toComponent("&aПредмет &e" + hand.getType().name() + " &aдобавлен в дроп!"));
+            player.sendMessage(ColorUtil.toComponent("&aРџСЂРµРґРјРµС‚ &e" + hand.getType().name() + " &aРґРѕР±Р°РІР»РµРЅ РІ РґСЂРѕРї!"));
             openDropsMenu(player);
             return;
         }
