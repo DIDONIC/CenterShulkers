@@ -1,0 +1,58 @@
+settings:
+  world: "world"
+  center-y: 65
+  find-safe-y: true
+  spawn-radius: 5
+  # Количество шалкеров: от 5 до 20
+  min-shulkers: 5
+  max-shulkers: 20
+  # Интервал спавна в секундах
+  spawn-interval-seconds: 15
+  # Выдавать дроп сразу в инвентарь (true) или на землю (false)
+  drop-to-inventory: false
+  # Прочность (ударов для слома)
+  min-durability: 20
+  max-durability: 200
+  shulker-color: "YELLOW"
+  show-entity-name: true
+
+messages:
+  prefix: "&#FF7000&lHoneyLand &8| &f"
+  hit-actionbar: "&#FF7000Шалкер &7| &fОсталось прочности: &#FFD000%durability%&7/&#FF7000%max%"
+  break-message: "&aВы разрушили шалкер и получили награды!"
+  reloaded: "&aКонфиг успешно перезагружен."
+  spawned: "&aЗаспавнено шалкеров: &e%count%&a."
+  cleared: "&cУдалено активных шалкеров: &e%count%&c."
+  no-permission: "&cУ вас нет прав."
+
+drops:
+  gold_ingot:
+    enabled: true
+    material: GOLD_INGOT
+    chance: 100.0
+    min-amount: 2
+    max-amount: 6
+    name: "&#FFD000Золотой слиток"
+    lore:
+      - "&7Выпал из центрального шалкера"
+  diamond:
+    enabled: true
+    material: DIAMOND
+    chance: 45.0
+    min-amount: 1
+    max-amount: 3
+    name: "&bАлмаз"
+    lore: []
+  emerald:
+    enabled: true
+    material: EMERALD
+    chance: 30.0
+    min-amount: 1
+    max-amount: 4
+    name: "&aИзумруд"
+    lore: []
+  extra-commands:
+    enabled: false
+    chance: 15.0
+    commands:
+      - "points give %player% 10"
