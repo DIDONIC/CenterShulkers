@@ -75,7 +75,7 @@ public class ShulkerManager {
         String worldName = plugin.getConfig().getString("settings.world", "world");
         World world = Bukkit.getWorld(worldName);
         if (world == null) {
-            plugin.getLogger().warning("Мир '" + worldName + "' не найден!");
+            plugin.getLogger().warning("РњРёСЂ '" + worldName + "' РЅРµ РЅР°Р№РґРµРЅ!");
             return null;
         }
 
@@ -148,7 +148,7 @@ public class ShulkerManager {
             shulker.setCustomNameVisible(false);
             return;
         }
-        String text = "&#FF7000Шалкер &8| &fПрочность: &#FFD000" + currentDurability + "&7/&#FF7000" + maxDurability;
+        String text = "&#FF7000РЁР°Р»РєРµСЂ &8| &fРџСЂРѕС‡РЅРѕСЃС‚СЊ: &#FFD000" + currentDurability + "&7/&#FF7000" + maxDurability;
         shulker.customName(ColorUtil.toComponent(text));
         shulker.setCustomNameVisible(true);
     }
